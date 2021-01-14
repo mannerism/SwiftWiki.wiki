@@ -226,8 +226,8 @@ class RestManager {
         // JSONSerialization를 사용하여 JSON을 Foundation 개체로 변환하고 Foundation개체를 JSON으로 변환한다.
         // JSON 데이터를 담을 자료구조 - data
        
-        withJSONObject: httpBodyParameters,
-        // *httpBodyParameters객체에 지정된 값(Foundation?)은 JSON DATA 객체로 반환하고
+        withJSONObject: httpBodyParameters.allValues(),
+        // *httpBodyParameters의 모든 value들을 지정된 값(Foundation?)은 JSON DATA 객체로 반환하고
         options: [.prettyPrinted, .sortedKeys]
         // *가독성을 위해!
         // *공백 들여쓰기 prettyPrinted 메소드와
