@@ -206,7 +206,7 @@ class RestManager {
   // 이 메서드는 콘텐츠 유형 헤더가 지정되지 않았거나
   // 반환할 데이터가 없는 경우에 nil을 반환한다.
 
-    guard let contentType = requestHttpHeaders.value(forKey: "content-Type") else { return nil }
+    guard let contentType = requestHttpHeaders.value(forKey: "Content-Type") else { return nil }
     // *RestEntity에 있는 requestHttpHeaders안에 있는 value값이 forKey: "content-Type"인 키를 찾으면 해당 키의 value 값을 찾고 없으면 nil을 리턴하여라
     // 헤더는 클라이언트와 서버 모두에 정보를 제공하는 데에 사용됩니다.
     // 인증 및 본문 내용에 대한 정보 제공 등 다양한 용도로 사용할 수 있다.
