@@ -12,6 +12,7 @@ extension RestManager {
  
   struct RestEntity {
     private var values: [String: String] = [:]
+    // values라는 문자열 타입의 딕셔너리를 생성한다.
     
     mutating func add(
       value: String,
@@ -35,24 +36,24 @@ extension RestManager {
   
   /// Response
   struct Response {
-    var httpStatusCode: Int = 0 //요청 결과를 나타내는 상태코드
-    var headers = RestEntity() //
-    var response: URLResponse? //응답한 결과를 들고있는 response
+    var httpStatusCode: Int = 0 // 요청 결과를 나타내는 상태코드
+    var headers = RestEntity() // headers에 RestEntity 구조체 생성
+    var response: URLResponse? // 응답한 결과를 들고있는 response
     
     init(fromURLResponse response: URLResponse?) {
     // URLResponse를 response와 fromURLResponse에 담는다.
       guard let response = response else { return }
-      //언래핑해준다.
+      // *그 response를 언래핑해준다.
       self.response = response
       // *구조체 선언시 선언해둔 response는 위에 언래핑된 response를 쓰겠다.
       httpStatusCode = (response as? HTTPURLResponse)?.statusCode ?? 0
       //httpStatusCode에는 http 상태 코드가 nil이면 0, 아니면 http 상태 코드를 던져줘라
       if let headerFields = (response as? HTTPURLResponse)?.allHeaderFields {
-      // * headerFields는 response에서 allHeaderFields를 언래핑하여 엑세스한 값이다.
+      // *headerFields는 response에서 allHeaderFields를 언래핑하여 엑세스한 값이다.
         for (key, value) in headerFields {
         // headerFields를 key, value로 순회하면서
           headers.add(
-          //아래 형식으로 headers에 새로운 딕셔너리를 추가해라
+          // 아래 형식으로 headers에 새로운 딕셔너리를 추가해라
             value: "\(value)",
             forKey: "\(key)"
           )
@@ -92,7 +93,7 @@ extension RestManager.CustomError: LocalizedError { //현지화된 에러메세�
   public var localizedDescription: String { // String타입: localizedDescription
     switch self {
     case .failedToCreateRequest: return NSLocalizedString("Unable to create the URLRequest object", comment: "") 
-    //URL리퀘스트 객체를 생성할 수 없다는 오류 메세지
+    // URL리퀘스트 객체를 생성할 수 없다는 오류 메세지
     }
   }
 }
