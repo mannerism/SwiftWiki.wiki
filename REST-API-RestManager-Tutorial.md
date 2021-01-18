@@ -6,6 +6,7 @@
 - **The method**
     → Http Method : `Get` `Post` `Put` `Patch` `Delete`
 - **The headers**
+
     → 일반 헤더 : 리퀘스트와 리스폰스 모두 적용되지만 본문에서 전송되는 데이터와는 관련 X
 
     → 리퀘스트 헤더 : 가져올 리소스 또는 리소스를 요청하는 클라이언트에 대한 자세한 정보가 포함 O
