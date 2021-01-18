@@ -102,7 +102,6 @@ values의 모든 딕셔너리를 나타내는 함수입니다.
 ```swift
   /// Response
   struct Response {
-
     // #1
     var httpStatusCode: Int = 0
     var headers = RestEntity()
@@ -287,7 +286,7 @@ extension RestManager {
 extension RestManager.CustomError: LocalizedError { 
   public var localizedDescription: String { 
     switch self {
-    case .failedToCreateRequest: return NSLocalizedString("Unable to create the URLRequest object", comment: "") //URL리퀘스트 객체를 생성할 수 없다는 오류 메세지
+    case .failedToCreateRequest: return NSLocalizedString("Unable to create the URLRequest object", comment: "")
     }
   }
 }
@@ -315,7 +314,7 @@ class RestManager {
 그렇기 때문에 첫 번째로 리퀘스트에 필요한 requestHttpHeaders, urlQueryParameters, httpBodyParameters, httpBody를 위에서 선언해둔 RestEntity 구조체를 사용해야합니다.  
 
 ```swift
-	var requestHttpHeaders = RestEntity()
+  var requestHttpHeaders = RestEntity()
   var urlQueryParameters = RestEntity()
   var httpBodyParameters = RestEntity()
   var httpBody: Data?
@@ -324,7 +323,7 @@ class RestManager {
 첫 번째는 쿼리 파라미터를 추가하는 함수를 만들어보겠습니다.  
 
 ```swift
-// #1
+// #1  
 private func addURLQueryParameters(toURL url: URL) -> URL {
     // #2
     if urlQueryParameters.totalItems() > 0 {
@@ -348,7 +347,7 @@ private func addURLQueryParameters(toURL url: URL) -> URL {
   }
 ```
   
-#1 
+#1  
 URL에 쿼리 파라미터를 추가하여 url로 리턴해주는 함수입니다.  
   
 #2  
@@ -465,7 +464,6 @@ private func prepareRequest(
     withURL url: URL?,
     httpBody: Data?,
     httpMethod: HttpMethod
-
   // #2
   ) -> URLRequest? { 
     guard let url = url else { return nil }
@@ -518,7 +516,7 @@ value: 헤더 필드의 새 값, field: 설정할 헤더 필드의 이름
 이렇게 prepareRequest 함수를 만들어보았습니다😃  
 이번엔 서버로 리퀘스트를 보내는 makeRequest 함수를 만들어볼까요?  
 ```swift
-	func makeRequest(
+  func makeRequest(
     // #1
     toURL url: URL,
     withHttpMethod httpMethod: HttpMethod,
@@ -670,7 +668,7 @@ task라는 상수에는 데이터가 있냐 없냐만 필요하기 때문에 dat
 
 ```swift
 let task = session.dataTask(with: url) { (data, response, error) in
-	guard let data = data else { completion(nil); return }
+  guard let data = data else { completion(nil); return }
   completion(data)
 }
 ```
