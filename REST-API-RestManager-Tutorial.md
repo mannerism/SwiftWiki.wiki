@@ -360,6 +360,7 @@ URL에 쿼리 파라미터를 추가하여 url로 리턴해주는 함수입니�
 #3  
 URLQueryItem 메소드를 queryItems 배열로 생성해줍니다.  
 URLParameters에 있는 모든 value 값들을 for문을 돌려서 item이라는 상수에 띄어쓰기 값을 %로 변환한 value와 name을 담아줍니다. 그러고 난 다음에 선언해둔 queryItems 배열에 item을 추가하면 됩니다.  
+  
 urlComponets의 queryItems(Swift 자체 지원해주는 프로퍼티)은 위에서 배열로 선언해둔 queryItems로 할당시킵니다.  
 그래서 쿼리 매개변수가 추가된 url이 없을 수도 있으므로 언래핑하여 가져오는데 추가된 url이 있으면 updateURL로 리턴시키고, 값이 없으면 'url만 리턴해줘라'라고 알려줍니다.  
 자, 이렇게 쿼리 파라미터를 추가하는 기능은 끝났습니다😉  
