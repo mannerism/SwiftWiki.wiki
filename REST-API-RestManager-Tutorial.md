@@ -125,10 +125,10 @@ values의 모든 딕셔너리를 나타내는 함수입니다.
 ```
 
 #1  
-요청 결과를 나타내는 `httpStatusCode`
-또 구조체 RestEntity를 생성하는 `headers`
+요청 결과를 나타내는 `httpStatusCode`  
+또 구조체 RestEntity를 생성하는 `headers`  
 URLResponse(응답한 결과)를 들고 있는 `response` 를 선언해줍니다.  
-
+  
 #2  
 URLResponse를 response와 fromURLResponse에 담고, 그 response를 언래핑해주는 작업을 해줍니다.  
 self.response = response -> 구조체 선언시 선언해둔 response는 위에 언래핑된 response를 씁니다.  
