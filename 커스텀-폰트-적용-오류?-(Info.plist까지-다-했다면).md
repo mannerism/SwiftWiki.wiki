@@ -53,7 +53,7 @@ func scene(
 	for fontFamily in UIFont.familyNames {
 		for fontName in UIFont.fontNames(forFamilyName: fontFamily) {
 			print(fontName)
-	  }
+	        }
 	}
 }
 ```
