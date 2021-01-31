@@ -73,12 +73,12 @@ func scene(
 
 
 
-자 그러면 다시 폰트를 적용시켜보겠습니다.
+자 그러면 다시 폰트를 적용시켜보면 잘 되는 것을 볼 수 있습니다.
 
 ```swift
 label.font = UIFont(name: "SpoqaHanSans-Bold", size: 30)
 ```
 
-적용이 잘 되는 것을 볼 수 있습니다.
+
   
 <img width="399" alt="스크린샷 2021-01-31 오후 8 21 22" src="https://user-images.githubusercontent.com/62836016/106382607-04510f00-6404-11eb-8edd-9c33a0ef620f.png">
