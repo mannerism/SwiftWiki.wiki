@@ -60,13 +60,16 @@ func scene(
 
 그러고 Run을 해주면 console창에 폰트들이 뜹니다.
 
+  
+<img width="684" alt="스크린샷 2021-01-31 오후 8 18 48" src="https://user-images.githubusercontent.com/62836016/106382650-572ac680-6404-11eb-9971-0554f166f1df.png">
+
 여기서 citrl + f 를 눌러 찾고자하는 폰트 이름을 간략하게 검색하면 진짜 폰트명을 찾을 수 있게 됩니다.
 
 위에서 추측한 것처럼
 
 폰트 파일 명은 `Spoqa Han Sans Bold` (.ttf 생략) 이지만,
 
-실제 시스템 상에서 볼 수 있는 폰트명은 `SpoqaHanSans-Bold` 네요 🙂
+실제 시스템 상에서 볼 수 있는 폰트명은 `SpoqaHanSans-Bold` 입니다 🙂
 
 
 
@@ -77,4 +80,5 @@ label.font = UIFont(name: "SpoqaHanSans-Bold", size: 30)
 ```
 
 잘 적용이 되는 것을 볼 수 있습니다!
+  
 <img width="399" alt="스크린샷 2021-01-31 오후 8 21 22" src="https://user-images.githubusercontent.com/62836016/106382607-04510f00-6404-11eb-8edd-9c33a0ef620f.png">
