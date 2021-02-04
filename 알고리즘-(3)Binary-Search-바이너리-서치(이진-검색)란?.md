@@ -166,7 +166,7 @@ binarySearch(numbers, key: 2, range: 0 ..< numbers.count)
 ```swift
 // Is the search key in the left half?
 if a[midIndex] > key {
-	return binarySearch(a, key: key, range: range.lowerBound ..< midIndex)
+  return binarySearch(a, key: key, range: range.lowerBound ..< midIndex)
 }
 ```
 
@@ -228,7 +228,7 @@ mid Index = 0 + ( 0-0 ) / 2 → `0`이 됩니다.
 
 ```swift
 else if a[midIndex] < key {
-	return binarySearch(a, key: key, range: midIndex + 1 ..< range.upperBound)
+  return binarySearch(a, key: key, range: midIndex + 1 ..< range.upperBound)
 }
 ```
 
@@ -307,7 +307,7 @@ else {
 
 ```swift
 if range.lowerBound >= range.upperBound {
-	return nil
+  return nil
 } 
 ```
 
