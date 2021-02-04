@@ -115,7 +115,7 @@ range: Range<Int>
 ```swift
 // If we get here, then the search key is not present in the array.
 if range.lowerBound >= range.upperBound {
-        return nil   
+  return nil   
 }
 ```
 
@@ -295,7 +295,7 @@ numbers = [X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, 67]
 
 ```swift
 else {
-	return midIndex
+  return midIndex
 }
 ```
 
@@ -368,6 +368,6 @@ numbers = [X, X, X, X, X, X, X, X, X, X, X, X, 41, 43, X, X, X, X, X]
 
 ```swift
 if range.lowerBound >= range.upperBound {
-	return nil
+  return nil
 } 
 ```
