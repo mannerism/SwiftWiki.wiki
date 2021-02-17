@@ -157,9 +157,9 @@ open subscript(key: String) -> String? {
 	// #2-2
 	} set {
 		DispatchQueue.global().sync(flags: .barrier) {
-    self.save(newValue, forKey: key)
-    }
-  }
+		  self.save(newValue, forKey: key)
+                }
+        }
 }
 ```
 
@@ -223,8 +223,8 @@ subscript(index: Int) -> Int {
 	// #2-2
 	} set {
 		DispatchQueue.global().sync(flags: .barrier) {
-    self.save(newValue, forKey: key)
-    }
+                  self.save(newValue, forKey: key)
+                }
 	}
 ```
 
@@ -313,8 +313,8 @@ if SecItemCopyMatching(query, nil) == noErr {
 
 ```swift
 public func SecItemCopyMatching(
-	_ query: CFDictionary,
-	_ result: UnsafeMutablePointer<CFTypeRef?>?
+_ query: CFDictionary,
+_ result: UnsafeMutablePointer<CFTypeRef?>?
 ) -> OSStatus
 ```
 
@@ -326,8 +326,8 @@ public func SecItemCopyMatching(
 
 ```swift
 public func SecItemUpdate(
-	_ query: CFDictionary, 
-	_ attributesToUpdate: CFDictionary
+_ query: CFDictionary, 
+_ attributesToUpdate: CFDictionary
 ) -> OSStatus
 ```
 
@@ -356,7 +356,7 @@ logPrint("Update status: ", status)
 ```swift
 } else {
 	let status = SecItemDelete(query)
-  logPrint("Delete status: ", status)
+        logPrint("Delete status: ", status)
 }
 ```
 
@@ -370,8 +370,8 @@ SecItemUpdate처럼 logPrint를 사용하여 현재 삭제한 상태를 출력�
 } else {
 	if let dictData = objectData {
 		query.setValue(dictData, forKey: kSecValueData as String)
-    let status = SecItemAdd(query, nil)
-    logPrint("Update status: ", status)
+                let status = SecItemAdd(query, nil)
+                logPrint("Update status: ", status)
   }
 }
 ```
@@ -452,7 +452,7 @@ guard let resultsDict = result as? NSDictionary,
       logPrint("Load status: ", status)
       return nil
     }
-    return String(data: resultsData, encoding: .utf8)
+return String(data: resultsData, encoding: .utf8)
 ```
 
 result값과 딕셔너리 형태로 받은 resultsDict 상수도 언래핑하여 줍니다. status가 에러가 나지 않는다면 그대로 String값을 반환하고, 만약 에러가 난다면 Load status를 출력해주고, nil을 반환합니다.
@@ -466,18 +466,18 @@ __
 ```swift
 private func keychainQuery(withKey key: String
 ) -> NSMutableDictionary {
-	let result = NSMutableDictionary()
-	result.setValue(
-		kSecClassGenericPassword, 
-		forKey: kSecClass as String
-	)
-	result.setValue(key, forKey: kSecAttrService as String)
-	result.setValue(
-		kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
+  let result = NSMutableDictionary()
+  result.setValue(
+  kSecClassGenericPassword, 
+  forKey: kSecClass as String
+  )
+  result.setValue(key, forKey: kSecAttrService as String)
+  result.setValue(
+    kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly,
     forKey: kSecAttrAccessible as String
-	)
-    return result
-  }
+  )
+  return result
+}
 ```
 
 #5
@@ -503,6 +503,6 @@ __
 private func logPrint(_ items: Any...) {
 	if loggingEnabled {
 	  print(items)
-  }
+        }
 }
 ```
