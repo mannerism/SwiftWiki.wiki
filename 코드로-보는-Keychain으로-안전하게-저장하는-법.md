@@ -372,7 +372,7 @@ SecItemUpdate처럼 logPrint를 사용하여 현재 삭제한 상태를 출력�
 		query.setValue(dictData, forKey: kSecValueData as String)
                 let status = SecItemAdd(query, nil)
                 logPrint("Update status: ", status)
-  }
+        }
 }
 ```
 
